@@ -43,3 +43,7 @@ test("reject malformed shapes and preserve the original inputs", () => {
   calculate(options, rows);
   assert.deepEqual(example, copy);
 });
+
+test("Partial settlement at the threshold", () => {
+  assert.equal(calculate([30], [[100, 40, 30], [100, 0, 29], [100, 100, 90]])[0], "60.00");
+});

@@ -1,10 +1,14 @@
 # Invoice Aging Report
 
-## Project description
-
 See how much customers still owe, separate current balances from overdue ones and flag invoices ready for follow-up.
 
 Choose how many days late a payment must be before you follow up. The report subtracts partial payments and leaves settled invoices off the follow-up list.
+
+## Partial settlement at the threshold
+
+At 30 days, an invoice for 100 with 40 already paid contributes 60 to follow-up. A 29-day invoice and a fully settled invoice contribute zero.
+
+[Calculation](site/engine.js) · [Regression test](tests/engine.test.js) · [Related work: Weekly Cash Flow](https://github.com/lordprincebtc100-hub/weekly-cash-flow) · [Portfolio](https://github.com/lordprincebtc100-hub/data-analysis-portfolio)
 
 ## How to use it
 
@@ -77,10 +81,6 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory site
 ```
 
 Open http://127.0.0.1:8080. For GitHub Pages select GitHub Actions under Settings → Pages, then run **Test and publish** manually from main. Pushes run tests only.
-
-## Unconfirmed requirements
-
-The target country, language and accessibility requirements, deployment owner, budget, deadlines, compliance review and any provider contracts remain unknown. This release targets individual, browser-only use. Confirm these details and conduct user acceptance testing before an operational rollout.
 
 ## Release and privacy
 
