@@ -1,5 +1,9 @@
 # Invoice Aging Report
 
+[Open calculator](https://invoice-aging-report.humaneadage4096.chatgpt.site)
+
+**Scenario** · No further payments for seven days. Current invoices are assumed due today. The comparison keeps all other inputs fixed. Save plan downloads the current inputs and labels as unencrypted JSON. Open saved plan validates the file and recalculates results. Pinned comparisons are temporary.
+
 See how much customers still owe, separate current balances from overdue ones and flag invoices ready for follow-up.
 
 Choose how many days late a payment must be before you follow up. The report subtracts partial payments and leaves settled invoices off the follow-up list.
