@@ -18,7 +18,7 @@ Intended users are bookkeepers reviewing unpaid invoices. Use the same reporting
 
 Open the app and select **Try example**. These are fictional inputs for checking the calculation. The 45-day invoice has 600 left to pay. A newer overdue bill adds 350 to the overdue total but is below the 30-day follow-up threshold.
 
-The release passes this example when the headline reads **600.00**, all rows appear in the breakdown and editing any input hides the previous result. No adoption or impact figures have been assumed.
+The example passes when the headline reads **600.00**, all rows appear in the breakdown and editing any input hides the previous result. No adoption or impact figures have been assumed.
 
 ### Compare two options
 
@@ -80,4 +80,8 @@ Open http://127.0.0.1:8080. For GitHub Pages select GitHub Actions under Setting
 
 ## Unconfirmed requirements
 
-The target country, language and accessibility requirements, deployment owner, budget, deadlines, compliance review and any provider contracts remain unknown. This is a single-user starter for evaluation. Confirm these details and conduct user acceptance testing before an operational rollout.
+The target country, language and accessibility requirements, deployment owner, budget, deadlines, compliance review and any provider contracts remain unknown. This release targets individual, browser-only use. Confirm these details and conduct user acceptance testing before an operational rollout.
+
+## Release and privacy
+
+Reconcile disputes, credits and payments before contacting anyone. See the [deployment, data handling and recovery checklist](RELEASE.md).
