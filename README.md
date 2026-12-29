@@ -2,7 +2,7 @@
 
 [Open calculator](https://invoice-aging-report.humaneadage4096.chatgpt.site)
 
-**Scenario** · No further payments for seven days. Current invoices are assumed due today. The comparison keeps all other inputs fixed. Save plan downloads the current inputs and labels as unencrypted JSON. Open saved plan validates the file and recalculates results. Pinned comparisons are temporary.
+**Scenario** · No further payments for seven days. Current invoices are assumed due today. The comparison keeps all other inputs fixed. Save plan downloads the current inputs and labels as unencrypted JSON. Open saved plan validates the file and recalculates results. Saved plan v2 includes the optional recovery target; existing v1 plans reopen with the target blank. Pinned comparisons are temporary.
 
 See how much customers still owe, separate current balances from overdue ones and flag invoices ready for follow-up.
 
@@ -18,7 +18,7 @@ At 30 days, an invoice for 100 with 40 already paid contributes 60 to follow-up.
 
 Intended users are bookkeepers reviewing unpaid invoices. Use the same reporting date for every invoice. Enter the original amount, payments received and days overdue. Use zero days for invoices due today or later. Use reference codes instead of customer names.
 
-**Features** — Identify overdue amounts, outstanding balances and invoices at the selected threshold. Users can add, remove and edit rows, calculate, clear, load a worked example and print the result.
+**Features** — Identify overdue amounts, outstanding balances and invoices at the selected threshold. The optional cash recovery target ranks eligible unpaid invoices by largest outstanding balance (then age and row order), selects the fewest that could meet the target if paid in full, and reports any uncovered amount. This is a transparent planning aid, not a payment forecast or instruction to contact customers. Disputed balances must be reconciled first. Users can add, remove and edit rows, calculate, clear, load a worked example and print the result.
 
 **Outside v1** — Sending collection notices, accounting sync and customer credit scoring. No account, cloud sync or third-party integration.
 
@@ -49,6 +49,7 @@ The HTTPS host serves static files only. The DOM holds one editable plan plus an
 | Plan field | Input |
 |---|---|
 | Follow-up after (days) | 1.0 to 3650.0, up to 0 decimal places |
+| Cash recovery target | Optional / 0 to 5000000000, up to 2 decimal places |
 
 | Row field | Input |
 |---|---|
@@ -56,7 +57,7 @@ The HTTPS host serves static files only. The DOM holds one editable plan plus an
 | Paid | 0.0 to 100000000.0, up to 2 decimal places |
 | Days overdue | 0.0 to 36500.0, up to 0 decimal places |
 
-`site/engine.js` parses decimal text to scaled integers, validates ranges and calculates the report. `site/app.js` reads the form and renders text safely. A recalculation visits each row a bounded number of times. Runtime and report space grow linearly with the row count.
+`site/engine.js` parses decimal text to scaled integers, validates ranges and calculates the report. `site/app.js` reads the form and renders text safely. The aging report visits rows once; optional collection prioritisation sorts eligible unpaid rows (O(n log n) time, O(n) report space). The 50-row bound remains.
 
 **Trust boundary** — No login or backend. Anyone with access to the tab can read the plan. No app storage, analytics or submission endpoints. The host may log page requests. Browser history restoration and print files are outside the app’s control. Use a private device, avoid identifiers and protect printouts.
 

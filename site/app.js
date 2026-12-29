@@ -23,7 +23,7 @@ function field([label, precision], value = "") {
     input.placeholder = precision === "0" ? "0" : "0.00";
   }
   if (precision !== "label") {
-    input.required = true;
+    input.required = label !== "Cash recovery target (optional)";
     input.maxLength = 30;
   }
   input.value = value;

@@ -11,7 +11,7 @@ test("scenario is independent of the editable plan", () => {
 });
 test("restore recomputes validated fields", () => {
   assert.deepEqual(decode(encode(...plan)), plan);
-  assert.throws(() => decode(encode(...plan).replace("/v1", "/v2")));
+  assert.throws(() => decode(encode(...plan).replace("/v2", "/v3")));
   assert.throws(() => decode(encode(plan[0], plan[1], [])));
   assert.throws(() => decode(encode(plan[0], plan[1].map(row => row.map(() => "-1")), plan[2])));
 });
@@ -19,4 +19,10 @@ test("restore recomputes validated fields", () => {
 test("reopen a plan containing pasted amounts with surrounding spaces", () => {
   const pasted = plan[1].map(row => row.map(value => " " + value + " "));
   assert.deepEqual(decode(encode(plan[0], pasted, plan[2])), plan);
+});
+
+test("restore a legacy v1 plan without losing input and migrate to v2", () => {
+  const old = JSON.stringify({format:"invoice-aging-report/v1",options:[plan[0][0]],rows:plan[1],labels:plan[2]});
+  assert.deepEqual(decode(old),[[plan[0][0],""],plan[1],plan[2]]);
+  assert.throws(() => decode(JSON.stringify({...JSON.parse(old),options:plan[0]})));
 });

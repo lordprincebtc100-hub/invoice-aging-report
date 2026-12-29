@@ -38,6 +38,10 @@ def check(browser, directory):
             assert page.inner_text("[role=alert]")
             page.click("#sample")
             page.wait_for_selector("#scenario")
+            assert "Recovery target 500.00" in page.inner_text("#result")
+            assert "Prioritised 1 of 1 eligible invoices" in page.inner_text("#result")
+            assert "Recovery priority 1" in page.inner_text("#result")
+            assert "Uncovered target 0.00" in page.inner_text("#result")
             with page.expect_download() as saved:
                 page.click("#save")
             page.once("dialog", lambda dialog: dialog.accept())
