@@ -1,0 +1,12 @@
+{
+  "name": "invoice-aging-report",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "description": "See how much customers still owe, separate current balances from overdue ones and flag invoices ready for follow-up."
+}

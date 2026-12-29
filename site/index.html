@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
+    />
+    <title>Invoice Aging Report</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <b>◒　Invoice Aging Report</b
+        ><span>Receivables　/　Business tools</span>
+      </header>
+      <h1>Which unpaid invoices need attention?</h1>
+      <p>
+        Use the same reporting date for every invoice. Enter the original
+        amount, payments received and days overdue. Use zero days for invoices
+        due today or later. Use reference codes instead of customer names.
+      </p>
+      <div class="layout">
+        <noscript>Enable JavaScript to calculate a plan.</noscript>
+        <form autocomplete="off" novalidate>
+          <div id="settings"></div>
+          <hr />
+          <h2>Invoices</h2>
+          <div id="entries"></div>
+          <button id="add" type="button">＋ Add row</button>
+          <div class="actions">
+            <button class="primary">Calculate</button
+            ><button type="button" id="sample">Try example</button
+            ><button type="button" id="clear">Clear</button>
+          </div>
+          <div role="alert"></div>
+        </form>
+        <aside>
+          <h2>Your plan</h2>
+          <div id="result" aria-live="polite"></div>
+          <button id="pin" hidden>Pin for comparison</button>
+          <button id="print" hidden>Print or save PDF</button>
+          <div id="comparison" hidden>
+            <hr />
+            <h2>Pinned plan</h2>
+            <p>Edit the form and calculate again to compare.</p>
+            <div id="snapshot"></div>
+            <button id="unpin">Remove pinned plan</button>
+          </div>
+        </aside>
+      </div>
+      <details>
+        <summary>How to read the example</summary>
+        <p>
+          The 45-day invoice has 600 left to pay. A newer overdue bill adds 350
+          to the overdue total but is below the 30-day follow-up threshold.
+        </p>
+        <p>
+          Overpayments are rejected. Fully paid invoices never trigger
+          follow-up. Reconcile disputed balances separately.
+        </p>
+      </details>
+      <footer>
+        Calculations stay in this tab. Clear the form before leaving a shared
+        device. Keep a printed copy if needed.
+      </footer>
+    </main>
+  </body>
+</html>
